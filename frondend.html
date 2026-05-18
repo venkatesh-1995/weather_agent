@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Agent Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .response-box {
+            margin-top: 20px;
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <h2>AI Agent Chatbot</h2>
+
+        <input type="text" id="query" placeholder="Ask something..." />
+
+        <button onclick="sendMessage()">Send</button>
+
+        <div class="response-box" id="response">
+            Response will appear here...
+        </div>
+
+    </div>
+
+    <script>
+
+        async function sendMessage() {
+
+            const query = document.getElementById("query").value;
+
+            const responseBox = document.getElementById("response");
+
+            responseBox.innerHTML = "Loading...";
+
+            try {
+
+                const res = await fetch(
+                    `http://127.0.0.1:8000/chat?query=${query}`
+                );
+
+                const data = await res.json();
+
+                responseBox.innerHTML = data.response;
+
+            } catch (error) {
+
+                responseBox.innerHTML = "Error connecting to backend";
+
+                console.error(error);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

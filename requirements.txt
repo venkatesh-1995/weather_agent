@@ -1,0 +1,13 @@
+langchain-community
+langchain
+langchain-core
+langchain-openrouter
+langchain-tavily
+langchainhub
+requests
+python-dotenv
+pydantic
+fastapi
+uvicorn 
+streamlit
+
